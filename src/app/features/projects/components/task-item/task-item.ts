@@ -5,6 +5,8 @@ import { USERS } from '../../../users/data/users.data';
 import { TruncatePipe } from '../../../../shared/pipes/truncate.pipe';
 import { DeadlinePipe } from '../../../../shared/pipes/deadline.pipe';
 import { HighlightDirective } from '../../../../shared/directives/highlight.directive';
+import { OverdueDirective } from '../../../../shared/directives/overdue.directive';
+import { TooltipDirective } from '../../../../shared/directives/tooltip.directive';
 import { TaskStatusBadge } from '../../../../shared/components/task-status-badge/task-status-badge';
 
 @Component({
@@ -16,6 +18,8 @@ import { TaskStatusBadge } from '../../../../shared/components/task-status-badge
     TruncatePipe,
     DeadlinePipe,
     HighlightDirective,
+    OverdueDirective,
+    TooltipDirective,
     TaskStatusBadge,
   ],
   templateUrl: './task-item.html',
