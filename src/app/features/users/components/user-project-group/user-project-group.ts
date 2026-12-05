@@ -9,6 +9,7 @@ import { TaskList } from '../../../projects/components/task-list/task-list';
   templateUrl: './user-project-group.html',
 })
 export class UserProjectGroup {
+  projectId = input.required<number | string>();
   projectName = input.required<string>();
   tasks = input.required<Task[]>();
 

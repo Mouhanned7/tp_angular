@@ -42,7 +42,7 @@
           "id": 1,
           "title": "Maquettes de l’accueil",
           "priority": "Haute",
-          "status": "Terminé",
+          "status": "En cours",
           "assigneeId": 1,
           "dueDate": "2026-09-10",
           "description": "Créer les maquettes haute fidélité de la page d’accueil pour validation par le client avant l’intégration."

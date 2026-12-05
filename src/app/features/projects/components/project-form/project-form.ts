@@ -1,4 +1,4 @@
-import { Component, input, output, signal, effect } from '@angular/core';
+import { Component, ViewChild, input, output, signal, effect } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import type { Project } from '../../models/project.model';
 
@@ -17,6 +17,7 @@ export class ProjectForm {
   errorMessage = signal<string | null>(null);
 
   model: Omit<Project, 'id' | 'tasks'> = this.emptyModel();
+  @ViewChild('projectNgForm') private projectNgForm?: NgForm;
 
   constructor() {
     effect(() => {
@@ -48,13 +49,15 @@ export class ProjectForm {
     this.model = this.emptyModel();
   }
 
-  onCancel(form: NgForm): void {
-    form.resetForm(this.emptyModel());
-    this.model = this.emptyModel();
+  onCancel(): void {
     this.cancelled.emit();
   }
 
   reset(): void {
     this.model = this.emptyModel();
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.projectNgForm?.dirty ?? false;
   }
 }

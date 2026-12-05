@@ -13,11 +13,11 @@ export type TaskStatusFilter = 'all' | 'inProgress' | 'done';
 })
 export class TaskList {
   tasks = input.required<Task[]>();
+  projectId = input.required<number | string>();
   showAssignee = input<boolean>(true);
 
   taskStatusChange = output<{ taskId: number; newStatus: TaskStatus }>();
   taskDelete = output<{ taskId: number }>();
-  taskEdit = output<Task>();
 
   // Filtre des tâches (Partie 7 - Bonus 2)
   taskFilter = signal<TaskStatusFilter>('all');
@@ -53,7 +53,4 @@ export class TaskList {
     this.taskDelete.emit({ taskId });
   }
 
-  onItemEdit(task: Task): void {
-    this.taskEdit.emit(task);
-  }
 }

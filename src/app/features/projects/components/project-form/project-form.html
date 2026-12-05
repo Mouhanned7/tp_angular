@@ -86,7 +86,7 @@
   <footer class="form-footer">
     <span class="required-note"><span>*</span> Champs obligatoires</span>
     <div class="actions">
-      <button type="button" class="secondary" (click)="onCancel(projectNgForm)">Annuler</button>
+      <button type="button" class="secondary" (click)="onCancel()">Annuler</button>
       <button type="submit" [disabled]="projectNgForm.invalid || saving()">
       @if (saving()) {Enregistrement...} @else {{{ project() ? 'Modifier le projet' : 'Ajouter le projet' }}}
       </button>

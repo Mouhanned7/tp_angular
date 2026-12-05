@@ -15,7 +15,9 @@
 
       <div style="min-width: 0; overflow: hidden; flex: 1;">
         <h2 style="margin: 0; color: #0f172a; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <a [routerLink]="['/users', user().id]" style="color:inherit;text-decoration:none;">
           {{ user().name | titlecase }}
+          </a>
         </h2>
         <p style="margin: 0.2rem 0 0; color: #64748b; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
           {{ user().email | lowercase }} · <span style="font-weight: 600; color: #334155;">{{ user().role }}</span>
@@ -52,6 +54,7 @@
     } @else {
       @for (group of projectGroups(); track group.projectName) {
         <app-user-project-group
+          [projectId]="group.projectId"
           [projectName]="group.projectName"
           [tasks]="group.tasks"
           (taskStatusChange)="onTaskStatusChange($event)"

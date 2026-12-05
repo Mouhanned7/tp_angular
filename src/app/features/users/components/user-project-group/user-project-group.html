@@ -8,6 +8,7 @@
     </span>
   </div>
   <app-task-list
+    [projectId]="projectId()"
     [tasks]="tasks()"
     [showAssignee]="false"
     (taskStatusChange)="onTaskStatusChange($event)"

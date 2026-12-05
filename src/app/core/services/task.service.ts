@@ -10,7 +10,7 @@ export class TaskService {
   private readonly http = inject(HttpClient);
   private readonly projectsUrl = 'http://localhost:3000/projects';
 
-  addTask(projectId: number, task: Task): Observable<Task> {
+  addTask(projectId: number | string, task: Task): Observable<Task> {
     return this.http.get<Project>(`${this.projectsUrl}/${projectId}`).pipe(
       map((project) => {
         const nextId = project.tasks.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;

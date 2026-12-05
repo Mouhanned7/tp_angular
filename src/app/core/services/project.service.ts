@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { EMPTY, Observable, catchError, finalize, map, of, switchMap } from 'rxjs';
 
-import type { Project } from '../../features/projects/models/project.model';
+import type { Project, ProjectComment } from '../../features/projects/models/project.model';
 import type { Task, TaskStatus } from '../../features/projects/models/task.model';
 
 @Injectable({
@@ -18,7 +18,6 @@ export class ProjectService {
   addProject(project: Project): Observable<Project> {
     this.error.set(null);
     return this.http.post<Project>(this.apiUrl, project).pipe(
-      map((created) => ({ ...created, id: Number(created.id) })),
       catchError((err) => {
         console.error('Erreur ajout projet :', err);
         this.error.set("Impossible d'ajouter le projet.");
@@ -27,10 +26,9 @@ export class ProjectService {
     );
   }
 
-  updateProject(id: number, project: Project): Observable<Project> {
+  updateProject(id: number | string, project: Project): Observable<Project> {
     this.error.set(null);
     return this.http.patch<Project>(`${this.apiUrl}/${id}`, project).pipe(
-      map((updated) => ({ ...updated, id: Number(updated.id) })),
       catchError((err) => {
         console.error(`Erreur modification projet ${id} :`, err);
         this.error.set('Impossible de modifier le projet.');
@@ -44,7 +42,6 @@ export class ProjectService {
     this.error.set(null);
 
     return this.http.get<Project[]>(this.apiUrl).pipe(
-      map((projects) => projects.map((p) => ({ ...p, id: Number(p.id) }))),
       catchError((err) => {
         console.error('Erreur chargement projets :', err);
         this.error.set('Impossible de charger les projets depuis le serveur API.');
@@ -54,11 +51,10 @@ export class ProjectService {
     );
   }
 
-  getProjectById(id: number): Observable<Project | undefined> {
+  getProjectById(id: number | string): Observable<Project | undefined> {
     this.error.set(null);
 
     return this.http.get<Project>(`${this.apiUrl}/${id}`).pipe(
-      map((p) => ({ ...p, id: Number(p.id) })),
       catchError((err) => {
         console.error(`Erreur chargement projet ${id} :`, err);
         this.error.set(`Impossible de charger le projet #${id}.`);
@@ -67,7 +63,7 @@ export class ProjectService {
     );
   }
 
-  updateProjectTasks(projectId: number, tasks: Task[]): Observable<Project | undefined> {
+  updateProjectTasks(projectId: number | string, tasks: Task[]): Observable<Project | undefined> {
     this.error.set(null);
 
     return this.http.patch<Project>(`${this.apiUrl}/${projectId}`, { tasks }).pipe(
@@ -75,6 +71,16 @@ export class ProjectService {
         console.error(`Erreur mise à jour tâches projet ${projectId} :`, err);
         this.error.set('Impossible de mettre à jour les tâches sur le serveur.');
         return of(undefined);
+      })
+    );
+  }
+
+  updateProjectComments(projectId: number | string, comments: ProjectComment[]): Observable<Project> {
+    return this.http.patch<Project>(`${this.apiUrl}/${projectId}`, { comments }).pipe(
+      catchError((err) => {
+        console.error(`Erreur ajout commentaire au projet ${projectId} :`, err);
+        this.error.set('Impossible d’ajouter le commentaire.');
+        throw err;
       })
     );
   }

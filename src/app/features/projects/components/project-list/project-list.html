@@ -1,18 +1,9 @@
 <main style="width: 100%;">
   <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;">
-    <button type="button" (click)="openProjectCreate()" style="padding:0.65rem 1rem;border:1px solid #0f172a;border-radius:6px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;">
+    <a routerLink="/projects/new" style="padding:0.65rem 1rem;border:1px solid #0f172a;border-radius:6px;background:#0f172a;color:#fff;font-weight:700;text-decoration:none;">
       Nouveau projet
-    </button>
+    </a>
   </div>
-
-  @if (showProjectForm()) {
-    <app-project-form
-      [project]="selectedProjectForEdit()"
-      [saving]="projectSaving()"
-      (saved)="onProjectSaved($event)"
-      (cancelled)="showProjectForm.set(false)"
-    />
-  }
 
   @if (selectedProject(); as selected) {
     <div
@@ -54,8 +45,6 @@
             (projectSelected)="onProjectSelected($event)"
             (taskStatusChange)="onTaskStatusChange($event)"
             (taskDelete)="onTaskDelete($event)"
-            (projectEdit)="openProjectEdit($event)"
-            (taskSaved)="onTaskSaved($event)"
           />
         } @empty {
           <div

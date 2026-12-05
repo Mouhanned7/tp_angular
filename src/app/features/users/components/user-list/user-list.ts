@@ -21,7 +21,10 @@ export class UserList implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly notificationService = inject(NotificationService);
 
-  searchTerm = input<string>('');
+  searchTerm = input('', {
+    alias: 'q',
+    transform: (value: string | undefined) => value ?? '',
+  });
   users = signal<User[]>([]);
   projects = signal<Project[]>([]);
   loading = computed(() => this.usersService.loading() || this.projectService.loading());

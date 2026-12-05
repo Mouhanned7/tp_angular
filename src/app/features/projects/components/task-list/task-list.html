@@ -56,10 +56,10 @@
           <app-task-item
             style="display: flex; width: 100%;"
             [task]="task"
+            [projectId]="projectId()"
             [showAssignee]="showAssignee()"
             (taskStatusChange)="onItemStatusChange(task.id, $event)"
             (taskDelete)="onItemDelete(task.id)"
-            (taskEdit)="onItemEdit($event)"
           />
         </li>
       }

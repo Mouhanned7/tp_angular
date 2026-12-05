@@ -8,6 +8,7 @@ import { HighlightDirective } from '../../../../shared/directives/highlight.dire
 import { OverdueDirective } from '../../../../shared/directives/overdue.directive';
 import { TooltipDirective } from '../../../../shared/directives/tooltip.directive';
 import { TaskStatusBadge } from '../../../../shared/components/task-status-badge/task-status-badge';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-task-item',
@@ -21,18 +22,19 @@ import { TaskStatusBadge } from '../../../../shared/components/task-status-badge
     OverdueDirective,
     TooltipDirective,
     TaskStatusBadge,
+    RouterLink,
   ],
   templateUrl: './task-item.html',
 })
 export class TaskItem {
   // Entrées (Inputs)
   task = input.required<Task>();
+  projectId = input.required<number | string>();
   showAssignee = input<boolean>(true);
 
   // Sorties (Outputs)
   taskStatusChange = output<TaskStatus>();
   taskDelete = output<number>();
-  taskEdit = output<Task>();
 
   // Récupérer le nom de l'utilisateur
   getUserName(assigneeId?: number): string {
@@ -58,10 +60,6 @@ export class TaskItem {
 
   onDelete(): void {
     this.taskDelete.emit(this.task().id);
-  }
-
-  onEdit(): void {
-    this.taskEdit.emit({ ...this.task() });
   }
 
   getStatusBorderClass(status: TaskStatus): string {

@@ -1,4 +1,5 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { TaskStatus } from '../../models/task.model';
 import {
   CurrencyPipe,
@@ -16,9 +17,6 @@ import {
 } from '../../../../shared/components/stat-badge-group/stat-badge-group';
 import { FavoritesService } from '../../../../core/services/favorites.service';
 import { NotificationService } from '../../../../core/services/notification.service';
-import { TaskForm } from '../../../tasks/components/task-form/task-form';
-import { TaskService } from '../../../../core/services/task.service';
-import type { Task } from '../../models/task.model';
 
 @Component({
   selector: 'app-project-card',
@@ -32,7 +30,7 @@ import type { Task } from '../../models/task.model';
     NgStyle,
     HighlightDirective,
     StatBadgeGroup,
-    TaskForm,
+    RouterLink,
   ],
   templateUrl: './project-card.html',
   styleUrl: './project-card.css',
@@ -40,11 +38,7 @@ import type { Task } from '../../models/task.model';
 export class ProjectCard {
   readonly favoritesService = inject(FavoritesService);
   private readonly notificationService = inject(NotificationService);
-  private readonly taskService = inject(TaskService);
   project = input.required<Project>();
-  showTaskForm = signal(false);
-  selectedTask = signal<Task | null>(null);
-  taskSaving = signal(false);
 
   onToggleFavorite(): void {
     const p = this.project();
@@ -58,11 +52,8 @@ export class ProjectCard {
 
   projectSelected = output<Project>();
 
-  taskStatusChange = output<{ projectId: number; taskId: number; newStatus: TaskStatus }>();
-  taskDelete = output<{ projectId: number; taskId: number }>();
-  projectEdit = output<Project>();
-  taskSaved = output<{ projectId: number; task: Task }>();
-
+  taskStatusChange = output<{ projectId: number | string; taskId: number; newStatus: TaskStatus }>();
+  taskDelete = output<{ projectId: number | string; taskId: number }>();
   selectProject(): void {
     this.projectSelected.emit(this.project());
   }
@@ -79,37 +70,6 @@ export class ProjectCard {
     this.taskDelete.emit({
       projectId: this.project().id,
       taskId: event.taskId,
-    });
-  }
-
-  openTaskCreate(): void {
-    this.selectedTask.set(null);
-    this.showTaskForm.set(true);
-  }
-
-  openTaskEdit(task: Task): void {
-    this.selectedTask.set({ ...task });
-    this.showTaskForm.set(true);
-  }
-
-  openProjectEdit(): void {
-    this.projectEdit.emit({ ...this.project(), tasks: [...this.project().tasks] });
-  }
-
-  onTaskSaved(task: Task): void {
-    this.taskSaving.set(true);
-    const operation = task.id
-      ? this.taskService.updateTask(task.id, task)
-      : this.taskService.addTask(this.project().id, { ...task, id: 0 });
-    operation.subscribe({
-      next: (saved) => {
-        this.taskSaved.emit({ projectId: this.project().id, task: saved });
-        this.notificationService.show(task.id ? 'Tâche modifiée' : 'Tâche ajoutée');
-        this.showTaskForm.set(false);
-        this.selectedTask.set(null);
-        this.taskSaving.set(false);
-      },
-      error: () => this.taskSaving.set(false),
     });
   }
 

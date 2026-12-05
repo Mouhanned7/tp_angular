@@ -4,6 +4,7 @@ import {
   NgStyle,
   TitleCasePipe,
 } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import type { User } from '../../models/user.model';
 import type { Project } from '../../../projects/models/project.model';
 import type { TaskStatus } from '../../../projects/models/task.model';
@@ -27,6 +28,7 @@ import {
     InitialsPipe,
     NgStyle,
     HighlightDirective,
+    RouterLink,
     StatBadgeGroup,
   ],
   templateUrl: './user-card.html',
@@ -84,6 +86,7 @@ export class UserCard {
   projectGroups = computed(() =>
     this.projects()
       .map(project => ({
+        projectId: project.id,
         projectName: project.name,
         tasks: project.tasks.filter(task => Number(task.assigneeId) === Number(this.user().id)),
       }))

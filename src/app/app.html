@@ -3,6 +3,9 @@
   [style.color]="themeService.isDark() ? '#f1f5f9' : '#0f172a'"
   style="min-height: 100vh; padding: 1.5rem 2rem; box-sizing: border-box; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; transition: background-color 0.2s ease, color 0.2s ease;"
 >
+  @if (isNavigating()) {
+    <div class="navigation-progress" role="progressbar" aria-label="Chargement de la page"></div>
+  }
   <div style="width: 100%; max-width: 1800px; margin-inline: auto;">
     <!-- Barre d'en-tête professionnelle et épurée -->
     <header
@@ -26,29 +29,29 @@
         </span>
       </div>
 
-      <!-- Recherche, Sélecteur de vue, Favoris et Thème -->
+      <!-- Recherche, Navigation, Favoris et Thème -->
       <div style="display: flex; align-items: center; gap: 0.85rem; flex: 1; justify-content: flex-end; min-width: 280px; flex-wrap: wrap;">
         <div style="flex: 1; max-width: 420px; min-width: 200px;">
           <input
             id="global-search"
             type="search"
-            [placeholder]="view() === 'tasks' ? 'Rechercher un projet...' : 'Rechercher un membre de l\'équipe...'"
+            [placeholder]="searchPlaceholder"
             [ngModel]="searchTerm()"
-            (ngModelChange)="searchTerm.set($event)"
+            (ngModelChange)="onSearchChange($event)"
             style="width: 100%; box-sizing: border-box; padding: 0.45rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #0f172a; font: inherit; font-size: 0.85rem; outline-color: #0f172a; transition: border-color 0.15s ease;"
           />
         </div>
 
-        <app-view-toggle
-          [view]="view()"
-          (viewChange)="onViewChange($event)"
-        />
+        <nav class="main-navigation" aria-label="Navigation principale">
+          <a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Projets</a>
+          <a routerLink="/users" routerLinkActive="active">Utilisateurs</a>
+          <a routerLink="/favorites" routerLinkActive="active">Favoris ({{ favoritesService.count() }})</a>
+          <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        </nav>
 
-        <span
-          style="padding: 0.35rem 0.75rem; border: 1px solid #fde68a; border-radius: 999px; background: #fffbeb; color: #b45309; font-size: 0.825rem; font-weight: 600;"
-        >
-          ★ Favoris ({{ favoritesService.count() }})
-        </span>
+        <button type="button" class="admin-toggle" (click)="onToggleAdmin()">
+          Admin : {{ authService.isAdmin() ? 'oui' : 'non' }}
+        </button>
 
         <button
           type="button"
@@ -63,11 +66,7 @@
       </div>
     </header>
 
-    @if (view() === 'tasks') {
-      <app-project-list [searchTerm]="searchTerm()" />
-    } @else {
-      <app-user-list [searchTerm]="searchTerm()" />
-    }
+    <router-outlet />
   </div>
 
   <!-- Notifications (Bonus 2) -->

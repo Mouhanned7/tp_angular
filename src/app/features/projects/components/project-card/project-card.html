@@ -50,9 +50,9 @@
     </span>
   </div>
 
-  <button class="project-edit-action" type="button" (click)="openProjectEdit()" style="align-self:flex-start;padding:0.45rem 0.75rem;border:1px solid #bfdbfe;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-weight:700;cursor:pointer;">
+  <a class="project-edit-action" [routerLink]="['/projects', project().id, 'edit']" style="align-self:flex-start;padding:0.45rem 0.75rem;border:1px solid #bfdbfe;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-weight:700;text-decoration:none;">
     Modifier le projet
-  </button>
+  </a>
 
   <!-- Barre d'avancement et Statistiques -->
   @if (project().tasks.length > 0) {
@@ -95,26 +95,17 @@
       <h3 style="margin: 0; color: #0f172a; font-size: 0.95rem; font-weight: 700;">
         Tâches du projet ({{ project().tasks.length }})
       </h3>
-      <button class="add-task-action" type="button" (click)="openTaskCreate()" style="padding:0.45rem 0.75rem;border:1px solid #0f172a;border-radius:6px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;">
+      <a class="add-task-action" [routerLink]="['/projects', project().id, 'tasks', 'new']" style="padding:0.45rem 0.75rem;border:1px solid #0f172a;border-radius:6px;background:#0f172a;color:#fff;font-weight:700;text-decoration:none;">
         Ajouter une tâche
-      </button>
+      </a>
     </div>
-
-    @if (showTaskForm()) {
-      <app-task-form
-        [task]="selectedTask()"
-        [saving]="taskSaving()"
-        (saved)="onTaskSaved($event)"
-        (cancelled)="showTaskForm.set(false)"
-      />
-    }
 
     <!-- Tâches full-width avec bouton supprimer et filtre -->
     <app-task-list
       [tasks]="project().tasks"
+      [projectId]="project().id"
       (taskStatusChange)="onTaskStatusChange($event)"
       (taskDelete)="onTaskDelete($event)"
-      (taskEdit)="openTaskEdit($event)"
     />
   </section>
 
@@ -130,5 +121,8 @@
     >
       Sélectionner ce projet
     </button>
+    <a [routerLink]="['/projects', project().id]" style="display:block;margin-top:0.5rem;padding:0.5rem;text-align:center;color:#1d4ed8;font-size:0.85rem;font-weight:700;">
+      Voir le détail
+    </a>
   </footer>
 </article>

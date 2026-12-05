@@ -83,15 +83,14 @@
       </button>
 
       <!-- Bouton Supprimer (Partie 7 - Bonus 1) -->
-      <button
+      <a
         class="task-edit-action"
-        type="button"
-        (click)="onEdit()"
+        [routerLink]="['/projects', projectId(), 'tasks', task().id, 'edit']"
         title="Modifier la tâche"
-        style="padding: 0.45rem 0.75rem; font-size: 0.825rem; font-weight: 600; border-radius: 6px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; cursor: pointer;"
+        style="padding: 0.45rem 0.75rem; font-size: 0.825rem; font-weight: 600; border-radius: 6px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; text-decoration:none;"
       >
         Modifier
-      </button>
+      </a>
       <button
         class="task-delete-action"
         type="button"
