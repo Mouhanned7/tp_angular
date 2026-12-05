@@ -1,0 +1,230 @@
+html[data-theme='dark'] {
+  color-scheme: dark;
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] body {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] #global-search {
+  border-color: #475569 !important;
+  outline-color: #818cf8 !important;
+  background: #111c2f !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] #global-search::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme='dark'] .view-toggle {
+  border-color: #475569 !important;
+  background: #111c2f !important;
+}
+
+html[data-theme='dark'] .view-toggle button:not(.selected) {
+  color: #bac6d8 !important;
+}
+
+html[data-theme='dark'] .view-toggle button.selected {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+html[data-theme='dark'] app-project-card .project-card,
+html[data-theme='dark'] app-user-card .user-card,
+html[data-theme='dark'] app-task-item .task-card {
+  border-color: #334155 !important;
+  background: #172337 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-project-card .project-title,
+html[data-theme='dark'] app-project-card .project-budget-value,
+html[data-theme='dark'] app-project-card .project-date strong,
+html[data-theme='dark'] app-project-card .project-progress-copy strong,
+html[data-theme='dark'] app-project-card .project-tasks-heading h3,
+html[data-theme='dark'] app-task-item .task-title,
+html[data-theme='dark'] app-task-item .task-deadline strong,
+html[data-theme='dark'] app-user-card h2,
+html[data-theme='dark'] app-user-card p span,
+html[data-theme='dark'] app-user-project-group h3 {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] app-project-card .project-date,
+html[data-theme='dark'] app-project-card .project-description,
+html[data-theme='dark'] app-project-card .project-progress-copy,
+html[data-theme='dark'] app-task-item .task-description,
+html[data-theme='dark'] app-task-item .task-deadline,
+html[data-theme='dark'] app-task-item .task-assignee,
+html[data-theme='dark'] app-user-card p,
+html[data-theme='dark'] app-stat-badge-group > div > div:first-child > span,
+html[data-theme='dark'] app-stat-badge-group > div > div:last-child {
+  color: #aab8cc !important;
+}
+
+html[data-theme='dark'] app-project-card .project-budget,
+html[data-theme='dark'] app-project-card .project-progress,
+html[data-theme='dark'] app-user-card .user-stats-panel {
+  border-color: #334155 !important;
+  background: #111c2f !important;
+}
+
+html[data-theme='dark'] app-project-card .project-budget-label {
+  color: #aab8cc !important;
+}
+
+html[data-theme='dark'] app-project-card .project-tasks-heading {
+  border-color: #334155 !important;
+}
+
+html[data-theme='dark'] app-project-card .project-edit-action,
+html[data-theme='dark'] app-task-item .task-edit-action {
+  border-color: #334f78 !important;
+  background: #1e3453 !important;
+  color: #bfdbfe !important;
+}
+
+html[data-theme='dark'] app-project-card .add-task-action,
+html[data-theme='dark'] app-project-card .select-project-action {
+  border-color: #334155 !important;
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] app-task-item .task-status-action {
+  border-color: #475569 !important;
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-task-item .task-delete-action {
+  border-color: #7f303a !important;
+  background: #3b2028 !important;
+  color: #fecaca !important;
+}
+
+html[data-theme='dark'] app-task-item .task-assignee {
+  border-color: #334155 !important;
+  background: #111c2f !important;
+}
+
+html[data-theme='dark'] app-task-list .task-filter-button:not(.active) {
+  border-color: #475569 !important;
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] app-task-list .show-more-tasks {
+  border-color: #475569 !important;
+  background: #1e293b !important;
+  color: #c7d2fe !important;
+}
+
+html[data-theme='dark'] app-task-list .show-more-icon {
+  background: #334155 !important;
+}
+
+html[data-theme='dark'] app-project-form .project-form,
+html[data-theme='dark'] app-task-form .task-form {
+  border-color: #334155 !important;
+  background: radial-gradient(ellipse at top right, rgba(49, 46, 129, 0.2), transparent 40%), #172337 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-project-form .form-header,
+html[data-theme='dark'] app-task-form .form-header,
+html[data-theme='dark'] app-project-form .section-heading,
+html[data-theme='dark'] app-task-form .section-heading {
+  border-color: #334155 !important;
+}
+
+html[data-theme='dark'] app-project-form .form-header h2,
+html[data-theme='dark'] app-task-form .form-header h2,
+html[data-theme='dark'] app-project-form .section-heading h3,
+html[data-theme='dark'] app-task-form .section-heading h3,
+html[data-theme='dark'] app-project-form .field label,
+html[data-theme='dark'] app-task-form .field label {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-project-form .form-intro,
+html[data-theme='dark'] app-task-form .form-intro,
+html[data-theme='dark'] app-project-form .section-heading p,
+html[data-theme='dark'] app-task-form .section-heading p,
+html[data-theme='dark'] app-project-form .required-note,
+html[data-theme='dark'] app-task-form .required-note {
+  color: #aab8cc !important;
+}
+
+html[data-theme='dark'] app-project-form .form-section,
+html[data-theme='dark'] app-task-form .form-section {
+  border-color: #334155 !important;
+  background: rgba(15, 23, 42, 0.55) !important;
+}
+
+html[data-theme='dark'] app-project-form .field input,
+html[data-theme='dark'] app-project-form .field textarea,
+html[data-theme='dark'] app-project-form .field select,
+html[data-theme='dark'] app-task-form .field input,
+html[data-theme='dark'] app-task-form .field textarea,
+html[data-theme='dark'] app-task-form .field select {
+  border-color: #475569 !important;
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-project-form .field input::placeholder,
+html[data-theme='dark'] app-project-form .field textarea::placeholder,
+html[data-theme='dark'] app-task-form .field input::placeholder,
+html[data-theme='dark'] app-task-form .field textarea::placeholder {
+  color: #7c8aa1 !important;
+}
+
+html[data-theme='dark'] app-project-form .field input.invalid,
+html[data-theme='dark'] app-project-form .field textarea.invalid,
+html[data-theme='dark'] app-project-form .field select.invalid,
+html[data-theme='dark'] app-task-form .field input.invalid,
+html[data-theme='dark'] app-task-form .field textarea.invalid,
+html[data-theme='dark'] app-task-form .field select.invalid {
+  border-color: #f87171 !important;
+  background: #2a1820 !important;
+}
+
+html[data-theme='dark'] app-project-form .actions button.secondary,
+html[data-theme='dark'] app-task-form .actions button.secondary {
+  border-color: #475569 !important;
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-user-project-group .user-project-heading {
+  border-color: #334155 !important;
+}
+
+html[data-theme='dark'] app-user-project-group .user-project-heading span {
+  border-color: #475569 !important;
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] app-project-list aside {
+  border-color: #334155 !important;
+  background: #172337 !important;
+}
+
+html[data-theme='dark'] app-project-list aside h2 {
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] app-project-list aside button {
+  border-color: #334155 !important;
+  background: #111c2f !important;
+  color: #e2e8f0 !important;
+}

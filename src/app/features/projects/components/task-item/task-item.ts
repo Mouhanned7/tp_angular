@@ -32,6 +32,7 @@ export class TaskItem {
   // Sorties (Outputs)
   taskStatusChange = output<TaskStatus>();
   taskDelete = output<number>();
+  taskEdit = output<Task>();
 
   // Récupérer le nom de l'utilisateur
   getUserName(assigneeId?: number): string {
@@ -57,6 +58,10 @@ export class TaskItem {
 
   onDelete(): void {
     this.taskDelete.emit(this.task().id);
+  }
+
+  onEdit(): void {
+    this.taskEdit.emit({ ...this.task() });
   }
 
   getStatusBorderClass(status: TaskStatus): string {

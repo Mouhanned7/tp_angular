@@ -1,4 +1,5 @@
 <article
+  class="task-card"
   appHighlight
   [appOverdue]="task().dueDate"
   [isCompleted]="task().status === 'Terminé'"
@@ -8,12 +9,13 @@
   <div>
     <!-- Titre et description de la tâche (police plus grande) -->
     <div style="padding: 1rem 1rem 0.5rem;">
-      <h3 style="margin: 0 0 0.4rem; color: #0f172a; font-size: 0.975rem; font-weight: 700; line-height: 1.35;">
+      <h3 class="task-title" style="margin: 0 0 0.4rem; color: #0f172a; font-size: 0.975rem; font-weight: 700; line-height: 1.35;">
         {{ task().title }}
       </h3>
 
       @if (task().description) {
         <p
+          class="task-description"
           style="margin: 0; color: #475569; font-size: 0.85rem; line-height: 1.45;"
           [appTooltip]="task().description"
         >
@@ -55,7 +57,7 @@
       </div>
 
       <!-- Date d'échéance -->
-      <div style="font-size: 0.825rem; color: #64748b;">
+      <div class="task-deadline" style="font-size: 0.825rem; color: #64748b;">
         @if (task().dueDate; as dueDate) {
           <span>{{ dueDate | date:'dd/MM/yyyy' }} · <strong style="color: #334155;">{{ dueDate | deadline }}</strong></span>
         } @else {
@@ -70,6 +72,7 @@
     <div style="padding: 0.5rem 1rem 0.75rem; display: flex; gap: 0.5rem; align-items: center;">
       <!-- Bouton Changer le statut -->
       <button
+        class="task-status-action"
         type="button"
         (click)="onNextStatus()"
         style="flex: 1; padding: 0.45rem 0.75rem; font-size: 0.825rem; font-weight: 600; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; cursor: pointer; transition: all 0.15s ease;"
@@ -81,6 +84,16 @@
 
       <!-- Bouton Supprimer (Partie 7 - Bonus 1) -->
       <button
+        class="task-edit-action"
+        type="button"
+        (click)="onEdit()"
+        title="Modifier la tâche"
+        style="padding: 0.45rem 0.75rem; font-size: 0.825rem; font-weight: 600; border-radius: 6px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; cursor: pointer;"
+      >
+        Modifier
+      </button>
+      <button
+        class="task-delete-action"
         type="button"
         (click)="onDelete()"
         title="Supprimer la tâche"
@@ -94,6 +107,7 @@
 
     @if (showAssignee()) {
       <footer
+        class="task-assignee"
         style="padding: 0.5rem 1rem; border-top: 1px solid #f1f5f9; background: #f8fafc; color: #64748b; font-size: 0.825rem;"
       >
         Assigné à <strong style="color: #334155;">{{ getUserName(task().assigneeId) }}</strong>

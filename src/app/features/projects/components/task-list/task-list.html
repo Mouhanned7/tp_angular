@@ -2,7 +2,9 @@
 <div style="display: flex; gap: 0.35rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
   <button
     type="button"
-    (click)="taskFilter.set('all')"
+    class="task-filter-button"
+    [class.active]="taskFilter() === 'all'"
+    (click)="setFilter('all')"
     [style.backgroundColor]="taskFilter() === 'all' ? '#0f172a' : '#f1f5f9'"
     [style.color]="taskFilter() === 'all' ? '#ffffff' : '#475569'"
     [style.borderColor]="taskFilter() === 'all' ? '#0f172a' : '#e2e8f0'"
@@ -13,7 +15,9 @@
 
   <button
     type="button"
-    (click)="taskFilter.set('inProgress')"
+    class="task-filter-button"
+    [class.active]="taskFilter() === 'inProgress'"
+    (click)="setFilter('inProgress')"
     [style.backgroundColor]="taskFilter() === 'inProgress' ? '#1d4ed8' : '#eff6ff'"
     [style.color]="taskFilter() === 'inProgress' ? '#ffffff' : '#1d4ed8'"
     [style.borderColor]="taskFilter() === 'inProgress' ? '#1d4ed8' : '#bfdbfe'"
@@ -24,7 +28,9 @@
 
   <button
     type="button"
-    (click)="taskFilter.set('done')"
+    class="task-filter-button"
+    [class.active]="taskFilter() === 'done'"
+    (click)="setFilter('done')"
     [style.backgroundColor]="taskFilter() === 'done' ? '#166534' : '#f0fdf4'"
     [style.color]="taskFilter() === 'done' ? '#ffffff' : '#166534'"
     [style.borderColor]="taskFilter() === 'done' ? '#166534' : '#bbf7d0'"
@@ -41,14 +47,11 @@
     Aucune tâche correspondante.
   </p>
 } @else {
-  <!-- Conteneur défilant : tâches FULL WIDTH -->
-  <div
-    style="max-height: 380px; overflow-y: auto; overflow-x: hidden; padding: 0.2rem 0.25rem 0.4rem 0; scrollbar-width: thin; width: 100%; box-sizing: border-box;"
-  >
+  <div style="padding: 0.2rem 0 0.4rem; width: 100%; box-sizing: border-box;">
     <ul
       style="display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; width: 100%; box-sizing: border-box;"
     >
-      @for (task of filteredTasks(); track task.id) {
+      @for (task of visibleTasks(); track task.id) {
         <li style="width: 100%; box-sizing: border-box; display: flex;">
           <app-task-item
             style="display: flex; width: 100%;"
@@ -56,9 +59,21 @@
             [showAssignee]="showAssignee()"
             (taskStatusChange)="onItemStatusChange(task.id, $event)"
             (taskDelete)="onItemDelete(task.id)"
+            (taskEdit)="onItemEdit($event)"
           />
         </li>
       }
     </ul>
   </div>
+  @if (filteredTasks().length > 1) {
+    <button
+      type="button"
+      class="show-more-tasks"
+      (click)="showAllTasks.update(showAll => !showAll)"
+      [attr.aria-expanded]="showAllTasks()"
+    >
+      <span class="show-more-icon" aria-hidden="true">{{ showAllTasks() ? '−' : '+' }}</span>
+      {{ showAllTasks() ? 'Réduire' : 'Afficher les ' + (filteredTasks().length - 1) + ' autres tâches' }}
+    </button>
+  }
 }

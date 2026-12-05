@@ -1,0 +1,95 @@
+<form #projectNgForm="ngForm" (ngSubmit)="onSubmit(projectNgForm)" class="project-form">
+  <header class="form-header">
+    <span class="form-icon" aria-hidden="true">▦</span>
+    <div>
+      <p class="eyebrow">{{ project() ? 'MISE À JOUR' : 'NOUVEAU PROJET' }}</p>
+      <h2>{{ project() ? 'Modifier le projet' : 'Ajouter un projet' }}</h2>
+      <p class="form-intro">Renseignez les informations principales et le budget du projet.</p>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="form-message error" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <section class="form-section" ngModelGroup="general">
+    <div class="section-heading">
+      <span class="section-number">01</span>
+      <div><h3>Informations générales</h3><p>Identité et état d’avancement</p></div>
+    </div>
+    <div class="field">
+      <label for="project-name">Nom du projet <span aria-label="obligatoire">*</span></label>
+      <input id="project-name" name="name" [(ngModel)]="model.name" required minlength="3" #name="ngModel"
+        [class.invalid]="name.invalid && (name.touched || name.dirty)"
+        [class.valid]="name.valid && (name.touched || name.dirty)" placeholder="Ex. Refonte du site web" />
+      @if (name.invalid && (name.touched || name.dirty)) {
+        <p class="error">@if (name.errors?.['required']) {Le nom est obligatoire.}
+          @if (name.errors?.['minlength']) {Minimum 3 caractères.}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="project-description">Description <span aria-label="obligatoire">*</span></label>
+      <textarea id="project-description" name="description" [(ngModel)]="model.description" required minlength="10"
+        #description="ngModel" [class.invalid]="description.invalid && (description.touched || description.dirty)"
+        [class.valid]="description.valid && (description.touched || description.dirty)"
+        placeholder="Présentez brièvement les objectifs du projet..."></textarea>
+      @if (description.invalid && (description.touched || description.dirty)) {
+        <p class="error">@if (description.errors?.['required']) {La description est obligatoire.}
+          @if (description.errors?.['minlength']) {Minimum 10 caractères.}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="project-status">Statut <span aria-label="obligatoire">*</span></label>
+      <select id="project-status" name="status" [(ngModel)]="model.status" required #status="ngModel"
+        [class.invalid]="status.invalid && (status.touched || status.dirty)"
+        [class.valid]="status.valid && (status.touched || status.dirty)">
+        <option value="" disabled>Sélectionner un statut</option>
+        <option>En attente</option>
+        <option>En cours</option>
+        <option>Terminé</option>
+      </select>
+      @if (status.invalid && (status.touched || status.dirty)) {
+        <p class="error">Le statut est obligatoire.</p>
+      }
+    </div>
+  </section>
+
+  <section class="form-section" ngModelGroup="financial">
+    <div class="section-heading">
+      <span class="section-number">02</span>
+      <div><h3>Planification & budget</h3><p>Définissez le calendrier et les ressources</p></div>
+    </div>
+    <div class="field">
+      <label for="project-start">Date de début <span aria-label="obligatoire">*</span></label>
+      <input id="project-start" type="date" name="startDate" [(ngModel)]="model.startDate" required #startDate="ngModel"
+        [class.invalid]="startDate.invalid && (startDate.touched || startDate.dirty)"
+        [class.valid]="startDate.valid && (startDate.touched || startDate.dirty)" />
+      @if (startDate.invalid && (startDate.touched || startDate.dirty)) {
+        <p class="error">La date de début est obligatoire.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="project-budget">Budget <span aria-label="obligatoire">*</span></label>
+      <input id="project-budget" type="number" name="budget" [(ngModel)]="model.budget" required min="0.01" #budget="ngModel"
+        [class.invalid]="budget.invalid && (budget.touched || budget.dirty)"
+        [class.valid]="budget.valid && (budget.touched || budget.dirty)" placeholder="0.00" />
+      @if (budget.invalid && (budget.touched || budget.dirty)) {
+        <p class="error">@if (budget.errors?.['required']) {Le budget est obligatoire.}
+          @if (budget.errors?.['min']) {Le budget doit être supérieur à 0.}</p>
+      }
+    </div>
+  </section>
+
+  <footer class="form-footer">
+    <span class="required-note"><span>*</span> Champs obligatoires</span>
+    <div class="actions">
+      <button type="button" class="secondary" (click)="onCancel(projectNgForm)">Annuler</button>
+      <button type="submit" [disabled]="projectNgForm.invalid || saving()">
+      @if (saving()) {Enregistrement...} @else {{{ project() ? 'Modifier le projet' : 'Ajouter le projet' }}}
+      </button>
+    </div>
+  </footer>
+</form>

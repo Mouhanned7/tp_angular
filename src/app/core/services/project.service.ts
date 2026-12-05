@@ -15,6 +15,30 @@ export class ProjectService {
   readonly loading = signal<boolean>(false);
   readonly error = signal<string | null>(null);
 
+  addProject(project: Project): Observable<Project> {
+    this.error.set(null);
+    return this.http.post<Project>(this.apiUrl, project).pipe(
+      map((created) => ({ ...created, id: Number(created.id) })),
+      catchError((err) => {
+        console.error('Erreur ajout projet :', err);
+        this.error.set("Impossible d'ajouter le projet.");
+        throw err;
+      })
+    );
+  }
+
+  updateProject(id: number, project: Project): Observable<Project> {
+    this.error.set(null);
+    return this.http.patch<Project>(`${this.apiUrl}/${id}`, project).pipe(
+      map((updated) => ({ ...updated, id: Number(updated.id) })),
+      catchError((err) => {
+        console.error(`Erreur modification projet ${id} :`, err);
+        this.error.set('Impossible de modifier le projet.');
+        throw err;
+      })
+    );
+  }
+
   getProjects(): Observable<Project[]> {
     this.loading.set(true);
     this.error.set(null);

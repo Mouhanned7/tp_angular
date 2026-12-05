@@ -1,0 +1,105 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form">
+  <header class="form-header">
+    <span class="form-icon" aria-hidden="true">✓</span>
+    <div>
+      <p class="eyebrow">{{ task() ? 'MISE À JOUR' : 'NOUVELLE TÂCHE' }}</p>
+      <h2>{{ task() ? 'Modifier la tâche' : 'Ajouter une tâche' }}</h2>
+      <p class="form-intro">Décrivez le travail à réaliser et définissez son suivi.</p>
+    </div>
+  </header>
+
+  <section class="form-section">
+    <div class="section-heading">
+      <span class="section-number">01</span>
+      <div><h3>Détails de la tâche</h3><p>Un titre clair facilite le suivi par l’équipe</p></div>
+    </div>
+    <div class="form-grid">
+      <div class="field field-wide">
+    <label for="task-title">Titre <span>*</span></label>
+    <input id="task-title" formControlName="title" [class.invalid]="controlInvalid('title')"
+      [class.valid]="form.controls.title.valid && (form.controls.title.touched || form.controls.title.dirty)"
+      placeholder="Ex. Préparer les maquettes" />
+    @if (controlInvalid('title')) {
+      <p class="error">
+        @if (form.controls.title.errors?.['required']) {Le titre est obligatoire.}
+        @if (form.controls.title.errors?.['onlySpaces']) {Le titre ne peut pas contenir uniquement des espaces.}
+        @if (form.controls.title.errors?.['minlength']) {Minimum 3 caractères.}
+      </p>
+    }
+      </div>
+
+      <div class="field field-wide">
+    <label for="task-description">Description <span class="optional">(facultative)</span></label>
+    <textarea id="task-description" formControlName="description" [class.invalid]="controlInvalid('description')"
+      placeholder="Ajoutez des précisions utiles à la réalisation..."></textarea>
+    @if (controlInvalid('description')) {
+      <p class="error">Maximum 200 caractères.</p>
+    }
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="section-heading">
+      <span class="section-number">02</span>
+      <div><h3>Organisation</h3><p>Priorité, échéance et responsable</p></div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+    <label for="task-priority">Priorité <span>*</span></label>
+    <select id="task-priority" formControlName="priority" [class.invalid]="controlInvalid('priority')"
+      [class.valid]="form.controls.priority.valid && form.controls.priority.touched">
+      <option value="" disabled>Sélectionner une priorité</option>
+      <option>Haute</option><option>Moyenne</option><option>Basse</option>
+    </select>
+    @if (controlInvalid('priority')) { <p class="error">La priorité est obligatoire.</p> }
+      </div>
+
+      <div class="field">
+    <label for="task-status">Statut <span>*</span></label>
+    <select id="task-status" formControlName="status" [class.invalid]="controlInvalid('status')"
+      [class.valid]="form.controls.status.valid && form.controls.status.touched">
+      <option value="" disabled>Sélectionner un statut</option>
+      <option>En attente</option><option>En cours</option><option>Terminé</option>
+    </select>
+    @if (controlInvalid('status')) { <p class="error">Le statut est obligatoire.</p> }
+      </div>
+
+      <div class="field">
+    <label for="task-due-date">Date d'échéance <span>*</span></label>
+    <input id="task-due-date" type="date" formControlName="dueDate" [class.invalid]="controlInvalid('dueDate')"
+      [class.valid]="form.controls.dueDate.valid && form.controls.dueDate.touched" />
+    @if (controlInvalid('dueDate')) {
+      <p class="error">
+        @if (form.controls.dueDate.errors?.['required']) {La date d'échéance est obligatoire.}
+        @if (form.controls.dueDate.errors?.['pastDate']) {La date doit être aujourd'hui ou dans le futur.}
+      </p>
+    }
+      </div>
+
+      <div class="field">
+    <label for="task-assignee">Utilisateur assigné <span class="optional">(facultatif)</span></label>
+    <select id="task-assignee" formControlName="assigneeId">
+      <option [ngValue]="null">Non assigné</option>
+      @for (user of users(); track user.id) {
+        <option [ngValue]="user.id">{{ user.name }}</option>
+      }
+    </select>
+      </div>
+    </div>
+  </section>
+
+  @if (form.errors?.['completedTaskWithoutDueDate']) {
+    <p class="error group-error">Une tâche terminée doit avoir une date d'échéance.</p>
+  }
+
+  <footer class="form-footer">
+    <span class="required-note"><span>*</span> Champs obligatoires</span>
+    <div class="actions">
+      <button type="button" class="secondary" (click)="onCancel()">Annuler</button>
+      <button type="submit" [disabled]="form.invalid || saving()">
+      @if (saving()) {Enregistrement...} @else {{{ task() ? 'Modifier la tâche' : 'Ajouter la tâche' }}}
+      </button>
+    </div>
+  </footer>
+</form>

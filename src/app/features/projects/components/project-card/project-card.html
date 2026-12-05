@@ -1,14 +1,15 @@
 <article
+  class="project-card"
   appHighlight
   style="padding: 1.35rem 1.4rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column; gap: 0.95rem; transition: border-color 0.15s ease, box-shadow 0.15s ease;"
 >
   <!-- En-tête : Nom du projet, date et budget (tailles de police agrandies) -->
   <header style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
     <div style="flex: 1; min-width: 180px;">
-      <h2 style="margin: 0; color: #0f172a; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;">
+      <h2 class="project-title" style="margin: 0; color: #0f172a; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;">
         {{ project().name }}
       </h2>
-      <p style="margin: 0.3rem 0 0; color: #64748b; font-size: 0.85rem;">
+      <p class="project-date" style="margin: 0.3rem 0 0; color: #64748b; font-size: 0.85rem;">
         Début : <strong style="color: #334155; font-weight: 600;">{{ project().startDate | date:'dd MMMM yyyy' }}</strong>
       </p>
       <button
@@ -22,18 +23,18 @@
 </button>
     </div>
 
-    <div style="text-align: right; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.4rem 0.75rem;">
-      <span style="display: block; font-size: 0.7rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em;">
+    <div class="project-budget" style="text-align: right; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.4rem 0.75rem;">
+      <span class="project-budget-label" style="display: block; font-size: 0.7rem; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.04em;">
         Budget
       </span>
-      <span style="font-size: 1.05rem; font-weight: 800; color: #0f172a;">
+      <span class="project-budget-value" style="font-size: 1.05rem; font-weight: 800; color: #0f172a;">
         {{ project().budget | currency:'TND':'code':'1.2-2' }}
       </span>
     </div>
   </header>
 
   <!-- Description -->
-  <p style="margin: 0; color: #475569; font-size: 0.9rem; line-height: 1.5;">
+  <p class="project-description" style="margin: 0; color: #475569; font-size: 0.9rem; line-height: 1.5;">
     {{ project().description }}
   </p>
 
@@ -49,10 +50,14 @@
     </span>
   </div>
 
+  <button class="project-edit-action" type="button" (click)="openProjectEdit()" style="align-self:flex-start;padding:0.45rem 0.75rem;border:1px solid #bfdbfe;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-weight:700;cursor:pointer;">
+    Modifier le projet
+  </button>
+
   <!-- Barre d'avancement et Statistiques -->
   @if (project().tasks.length > 0) {
-    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.55rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #475569; flex-wrap: wrap; gap: 0.4rem;">
+    <div class="project-progress" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.85rem 0.95rem; display: flex; flex-direction: column; gap: 0.55rem;">
+      <div class="project-progress-copy" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #475569; flex-wrap: wrap; gap: 0.4rem;">
         <span>
           Avancement : <strong style="color: #0f172a; font-size: 0.925rem;">{{ completionRate() | percent:'1.0-0' }}</strong>
           <span style="color: #64748b; font-size: 0.8rem; margin-left: 0.3rem;">({{ completedTasksCount() }}/{{ project().tasks.length }} terminées)</span>
@@ -85,18 +90,31 @@
   }
 
   <!-- Section Tâches avec filtre et cartes full-width -->
-  <section style="margin-top: 0.25rem;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.4rem;">
+  <section class="project-tasks-section" style="margin-top: 0.25rem;">
+    <div class="project-tasks-heading" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.4rem;">
       <h3 style="margin: 0; color: #0f172a; font-size: 0.95rem; font-weight: 700;">
         Tâches du projet ({{ project().tasks.length }})
       </h3>
+      <button class="add-task-action" type="button" (click)="openTaskCreate()" style="padding:0.45rem 0.75rem;border:1px solid #0f172a;border-radius:6px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;">
+        Ajouter une tâche
+      </button>
     </div>
+
+    @if (showTaskForm()) {
+      <app-task-form
+        [task]="selectedTask()"
+        [saving]="taskSaving()"
+        (saved)="onTaskSaved($event)"
+        (cancelled)="showTaskForm.set(false)"
+      />
+    }
 
     <!-- Tâches full-width avec bouton supprimer et filtre -->
     <app-task-list
       [tasks]="project().tasks"
       (taskStatusChange)="onTaskStatusChange($event)"
       (taskDelete)="onTaskDelete($event)"
+      (taskEdit)="openTaskEdit($event)"
     />
   </section>
 
@@ -105,6 +123,7 @@
     <button
       type="button"
       (click)="selectProject()"
+      class="select-project-action"
       style="width: 100%; padding: 0.5rem 0.85rem; border: 1px solid #0f172a; border-radius: 6px; background: #0f172a; color: #ffffff; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;"
       onmouseover="this.style.background='#1e293b';"
       onmouseout="this.style.background='#0f172a';"

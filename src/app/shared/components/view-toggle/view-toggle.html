@@ -1,9 +1,11 @@
 <nav
+  class="view-toggle"
   aria-label="Choisir une vue"
   style="display: inline-flex; gap: 0.35rem; padding: 0.3rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; background: #f1f5f9;"
 >
   <button
     type="button"
+    [class.selected]="view() === 'tasks'"
     [style.fontWeight]="view() === 'tasks' ? '700' : '500'"
     [style.backgroundColor]="view() === 'tasks' ? '#2563eb' : 'transparent'"
     [style.color]="view() === 'tasks' ? '#ffffff' : '#64748b'"
@@ -16,6 +18,7 @@
 
   <button
     type="button"
+    [class.selected]="view() === 'users'"
     [style.fontWeight]="view() === 'users' ? '700' : '500'"
     [style.backgroundColor]="view() === 'users' ? '#2563eb' : 'transparent'"
     [style.color]="view() === 'users' ? '#ffffff' : '#64748b'"
