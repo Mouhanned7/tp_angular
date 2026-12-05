@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import type { TaskStatus } from '../../models/task.model';
 import {
   CurrencyPipe,
@@ -14,6 +14,8 @@ import {
   StatBadgeGroup,
   StatBadgeItem,
 } from '../../../../shared/components/stat-badge-group/stat-badge-group';
+import { FavoritesService } from '../../../../core/services/favorites.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 
 @Component({
   selector: 'app-project-card',
@@ -31,7 +33,19 @@ import {
   templateUrl: './project-card.html',
 })
 export class ProjectCard {
+  readonly favoritesService = inject(FavoritesService);
+  private readonly notificationService = inject(NotificationService);
   project = input.required<Project>();
+
+  onToggleFavorite(): void {
+    const p = this.project();
+    this.favoritesService.toggle(p.id);
+    this.notificationService.show(
+      this.favoritesService.isFavorite(p.id)
+        ? `« ${p.name} » ajouté aux favoris`
+        : `« ${p.name} » retiré des favoris`
+    );
+  }
 
   projectSelected = output<Project>();
 

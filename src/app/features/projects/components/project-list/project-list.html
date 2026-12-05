@@ -15,28 +15,73 @@
     </div>
   }
 
-  <section
-    aria-label="Projets"
-    class="project-cards-grid"
-  >
-    @for (project of filteredProjects(); track project.id) {
-      <app-project-card
-        [project]="project"
-        (projectSelected)="onProjectSelected($event)"
-        (taskStatusChange)="onTaskStatusChange($event)"
-        (taskDelete)="onTaskDelete($event)"
-      />
-    } @empty {
-      <div
-        style="grid-column: 1 / -1; margin: 2rem auto; padding: 2.5rem; border: 1px dashed #cbd5e1; border-radius: 1rem; background: rgba(255, 255, 255, 0.8); color: #64748b; text-align: center; max-width: 600px;"
+  @if (loading()) {
+    <div style="padding: 2rem; text-align: center; color: #475569; font-size: 0.95rem;">
+      Chargement des projets...
+    </div>
+  } @else if (error()) {
+    <div
+      role="alert"
+      style="margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: #b91c1c; font-size: 0.9rem;"
+    >
+      {{ error() }}
+    </div>
+  } @else {
+    <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap;">
+      <section
+        aria-label="Projets"
+        class="project-cards-grid"
+        style="flex: 1; min-width: 0;"
       >
-        <p style="margin: 0; font-size: 1.1rem; font-weight: 600; color: #334155;">
-          Aucun projet ne correspond à votre recherche.
-        </p>
-        <p style="margin: 0.5rem 0 0; font-size: 0.9rem;">
-          Essayez avec un autre mot-clé dans la barre de recherche.
-        </p>
-      </div>
-    }
-  </section>
+        @for (project of filteredProjects(); track project.id) {
+          <app-project-card
+            [project]="project"
+            (projectSelected)="onProjectSelected($event)"
+            (taskStatusChange)="onTaskStatusChange($event)"
+            (taskDelete)="onTaskDelete($event)"
+          />
+        } @empty {
+          <div
+            style="grid-column: 1 / -1; margin: 2rem auto; padding: 2.5rem; border: 1px dashed #cbd5e1; border-radius: 1rem; background: rgba(255, 255, 255, 0.8); color: #64748b; text-align: center; max-width: 600px;"
+          >
+            <p style="margin: 0; font-size: 1.1rem; font-weight: 600; color: #334155;">
+              Aucun projet ne correspond à votre recherche.
+            </p>
+            <p style="margin: 0.5rem 0 0; font-size: 0.9rem;">
+              Essayez avec un autre mot-clé dans la barre de recherche.
+            </p>
+          </div>
+        }
+      </section>
+
+      <!-- Barre latérale : Projets récents (Bonus 1) -->
+      @if (recentProjectsService.recentProjects().length > 0) {
+        <aside
+          aria-label="Projets récemment consultés"
+          style="width: 260px; flex-shrink: 0; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);"
+        >
+          <h2 style="margin: 0 0 0.75rem; font-size: 0.95rem; font-weight: 700; color: #0f172a; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
+            Projets récents ({{ recentProjectsService.recentProjects().length }}/5)
+          </h2>
+
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            @for (recent of recentProjectsService.recentProjects(); track recent.id) {
+              <li>
+                <button
+                  type="button"
+                  (click)="onProjectSelected(recent)"
+                  style="width: 100%; text-align: left; padding: 0.5rem 0.65rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #f8fafc; color: #0f172a; font: inherit; font-size: 0.825rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem;"
+                >
+                  <span>{{ recent.name }}</span>
+                  <span style="font-size: 0.75rem; font-weight: 400; color: #64748b;">
+                    {{ recent.status }} · {{ recent.tasks.length }} tâche(s)
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        </aside>
+      }
+    </div>
+  }
 </main>

@@ -11,6 +11,15 @@
       <p style="margin: 0.3rem 0 0; color: #64748b; font-size: 0.85rem;">
         Début : <strong style="color: #334155; font-weight: 600;">{{ project().startDate | date:'dd MMMM yyyy' }}</strong>
       </p>
+      <button
+  type="button"
+  (click)="onToggleFavorite()"
+  [style.color]="favoritesService.isFavorite(project().id) ? '#f59e0b' : '#94a3b8'"
+  [attr.aria-label]="favoritesService.isFavorite(project().id) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+  style="background: transparent; border: none; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 0.15rem;"
+>
+  {{ favoritesService.isFavorite(project().id) ? '★' : '☆' }}
+</button>
     </div>
 
     <div style="text-align: right; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.4rem 0.75rem;">
@@ -68,8 +77,11 @@
       <app-stat-badge-group
         [title]="'Priorités :'"
         [badges]="priorityBadges()"
+        
       />
+      
     </div>
+    
   }
 
   <!-- Section Tâches avec filtre et cartes full-width -->

@@ -9,6 +9,8 @@ import {
 import { FormsModule } from '@angular/forms';
 
 import { ProjectService } from '../../../../core/services/project.service';
+import { RecentProjectsService } from '../../../../core/services/recent-projects.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 import type { Project } from '../../models/project.model';
 import { ProjectCard } from '../project-card/project-card';
   import type { TaskStatus } from '../../models/task.model';
@@ -23,8 +25,12 @@ import { ProjectCard } from '../project-card/project-card';
 })
 export class ProjectList implements OnInit {
   private readonly projectService = inject(ProjectService);
+  readonly recentProjectsService = inject(RecentProjectsService);
+  private readonly notificationService = inject(NotificationService);
 
   projects = signal<Project[]>([]);
+  loading = this.projectService.loading;
+  error = this.projectService.error;
   searchTerm = input<string>('');
   selectedProject = signal<Project | null>(null);
 
@@ -62,7 +68,8 @@ onTaskStatusChange(event: { projectId: number; taskId: number; newStatus: TaskSt
       };
     })
   );
-  this.projectService.updateTaskStatus(event.taskId, event.newStatus);
+  this.projectService.updateTaskStatus(event.taskId, event.newStatus).subscribe();
+  this.notificationService.show(`Statut mis à jour : ${event.newStatus}`);
 }
 
 onTaskDelete(event: { projectId: number; taskId: number }): void {
@@ -77,7 +84,8 @@ onTaskDelete(event: { projectId: number; taskId: number }): void {
       };
     })
   );
-  this.projectService.deleteTask(event.taskId);
+  this.projectService.deleteTask(event.taskId).subscribe();
+  this.notificationService.show('Tâche supprimée');
 }
 
   ngOnInit(): void {
@@ -88,6 +96,7 @@ onTaskDelete(event: { projectId: number; taskId: number }): void {
 
   onProjectSelected(project: Project): void {
     this.selectedProject.set(project);
-    console.log(project);
+    this.recentProjectsService.add(project);
+    this.notificationService.show(`Projet ouvert : ${project.name}`);
   }
 }

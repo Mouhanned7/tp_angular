@@ -1,16 +1,29 @@
 <section style="width: 100%;">
-  <div class="user-cards-grid">
-    @for (user of filteredUsers(); track user.id) {
-      <app-user-card
-        [user]="user"
-        [projects]="projects()"
-        (taskStatusChange)="onTaskStatusChange($event)"
-        (taskDelete)="onTaskDelete($event)"
-      />
-    } @empty {
-      <div style="grid-column: 1 / -1; margin: 2rem auto; max-width: 600px; width: 100%;">
-        <app-empty-state message="Aucun utilisateur ne correspond à la recherche." />
-      </div>
-    }
-  </div>
+  @if (loading()) {
+    <div style="padding: 2rem; text-align: center; color: #475569; font-size: 0.95rem;">
+      Chargement des utilisateurs...
+    </div>
+  } @else if (error()) {
+    <div
+      role="alert"
+      style="margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: #b91c1c; font-size: 0.9rem;"
+    >
+      {{ error() }}
+    </div>
+  } @else {
+    <div class="user-cards-grid">
+      @for (user of filteredUsers(); track user.id) {
+        <app-user-card
+          [user]="user"
+          [projects]="projects()"
+          (taskStatusChange)="onTaskStatusChange($event)"
+          (taskDelete)="onTaskDelete($event)"
+        />
+      } @empty {
+        <div style="grid-column: 1 / -1; margin: 2rem auto; max-width: 600px; width: 100%;">
+          <app-empty-state message="Aucun utilisateur ne correspond à la recherche." />
+        </div>
+      }
+    </div>
+  }
 </section>

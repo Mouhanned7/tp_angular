@@ -60,7 +60,7 @@ export class UserCard {
   tasks = computed(() =>
     this.projects()
       .flatMap(project => project.tasks)
-      .filter(task => task.assigneeId === this.user().id)
+      .filter(task => Number(task.assigneeId) === Number(this.user().id))
   );
 
   todoCount = computed(() =>
@@ -85,7 +85,7 @@ export class UserCard {
     this.projects()
       .map(project => ({
         projectName: project.name,
-        tasks: project.tasks.filter(task => task.assigneeId === this.user().id),
+        tasks: project.tasks.filter(task => Number(task.assigneeId) === Number(this.user().id)),
       }))
       .filter(group => group.tasks.length > 0)
   );

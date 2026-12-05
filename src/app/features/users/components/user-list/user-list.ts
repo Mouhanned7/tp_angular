@@ -2,6 +2,7 @@ import { Component, computed, inject, input, OnInit, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { UsersService } from '../../../../core/services/users.service';
 import { ProjectService } from '../../../../core/services/project.service';
+import { NotificationService } from '../../../../core/services/notification.service';
 import type { User } from '../../models/user.model';
 import type { Project } from '../../../projects/models/project.model';
 import type { TaskStatus } from '../../../projects/models/task.model';
@@ -18,10 +19,13 @@ import { UserCard } from '../user-card/user-card';
 export class UserList implements OnInit {
   private readonly usersService = inject(UsersService);
   private readonly projectService = inject(ProjectService);
+  private readonly notificationService = inject(NotificationService);
 
   searchTerm = input<string>('');
   users = signal<User[]>([]);
   projects = signal<Project[]>([]);
+  loading = computed(() => this.usersService.loading() || this.projectService.loading());
+  error = computed(() => this.usersService.error() || this.projectService.error());
 
   filteredUsers = computed(() => {
     const search = this.searchTerm().trim().toLowerCase();
@@ -45,7 +49,8 @@ export class UserList implements OnInit {
         ),
       }))
     );
-    this.projectService.updateTaskStatus(event.taskId, event.newStatus);
+    this.projectService.updateTaskStatus(event.taskId, event.newStatus).subscribe();
+    this.notificationService.show(`Statut mis à jour : ${event.newStatus}`);
   }
 
   onTaskDelete(event: { taskId: number }): void {
@@ -55,6 +60,7 @@ export class UserList implements OnInit {
         tasks: project.tasks.filter(task => task.id !== event.taskId),
       }))
     );
-    this.projectService.deleteTask(event.taskId);
+    this.projectService.deleteTask(event.taskId).subscribe();
+    this.notificationService.show('Tâche supprimée');
   }
 }
